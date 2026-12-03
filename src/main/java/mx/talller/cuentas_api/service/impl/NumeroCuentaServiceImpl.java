@@ -1,0 +1,15 @@
+package mx.talller.cuentas_api.service.impl;
+
+import java.util.concurrent.atomic.AtomicLong;
+import org.springframework.stereotype.Service;
+import mx.talller.cuentas_api.service.NumeroCuentaService;
+
+@Service 
+public class NumeroCuentaServiceImpl implements NumeroCuentaService {
+    private final AtomicLong contador=new AtomicLong(1000000000L); 
+
+    @Override
+    public String siguiente() {
+        return Long.toString(contador.getAndIncrement());
+    }
+}
