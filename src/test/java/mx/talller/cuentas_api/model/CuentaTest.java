@@ -5,12 +5,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+
 import java.math.BigDecimal;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import mx.talller.cuentas_api.exception.DatoInvalidoException;
+import mx.talller.cuentas_api.exception.ReglaNegocioException;
 import mx.talller.cuentas_api.exception.SaldoInsuficienteException;
 
 
@@ -32,13 +35,22 @@ public class CuentaTest {
             () -> assertNull(cuenta.getId())
      );
     }
+     
 
+    @Test                   
+    @DisplayName("Ciclo 2: Titular vacio o nulo")
+    public void titularVacioNulo() {
+        assertThrows(ReglaNegocioException.class, () -> new Cuenta("10000000", "  ", new BigDecimal("100.00")));
+        assertThrows(DatoInvalidoException.class, () -> new Cuenta("10000000", null, new BigDecimal("100.00")));
+    }
+
+    
+    
     @Test 
     @DisplayName("Ciclo 8 R3: Saldo insuficiente")
     public void cargarMasQueElSaldoInsuficiente() {
         assertThrows(SaldoInsuficienteException.class, () -> cuenta.cargar(new BigDecimal("100.01")));
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
     }
-
 
 }
