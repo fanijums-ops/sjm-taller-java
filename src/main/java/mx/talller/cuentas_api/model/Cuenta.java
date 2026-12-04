@@ -4,6 +4,7 @@ import mx.talller.cuentas_api.exception.SaldoInsuficienteException;
 import lombok.Getter;
 import mx.talller.cuentas_api.exception.DatoInvalidoException;
 import mx.talller.cuentas_api.exception.ReglaNegocioException;
+import mx.talller.cuentas_api.exception.MontoInvalidoException;
 
 /**
  *cuenta
@@ -22,6 +23,9 @@ public Cuenta(String numero, String nombre, BigDecimal monto) {
     }
      if(nombre.equals("  ")){
         throw new ReglaNegocioException("El nombre del titular no puede estar vacio");
+    }
+    if(monto.compareTo(BigDecimal.ZERO) < 0){
+        throw new MontoInvalidoException("El monto no puede ser negativo");
     }
     this.numero = numero;
     this.nombre = nombre;
