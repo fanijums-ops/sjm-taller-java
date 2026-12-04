@@ -37,6 +37,11 @@ public void cargar(BigDecimal monto) {
         throw new SaldoInsuficienteException("Saldo Insuficiente");
     }
     saldo = saldo.subtract(monto);
-    
 }
+
+public void abonar(BigDecimal monto) {
+    this.saldo = this.saldo.add(monto);
+}
+
+
 }

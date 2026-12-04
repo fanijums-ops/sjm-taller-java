@@ -53,7 +53,27 @@ public class CuentaTest {
                    new BigDecimal("-100.00"))
     );
 }
+    @Test 
+    @DisplayName("Ciclo 4: Saldo igual a 150")
+
+    public void deberiaIncrementarElSaldoAlAbonar() {
+
+    // Arrange
+    Cuenta cuenta = new Cuenta(
+        "1234567890",
+        "Ana García",
+        new BigDecimal("100.00")
+    );
+
+    // Act
+
+    cuenta.abonar(new BigDecimal("50.00"));
+
+    // Assert
     
+    assertEquals(new BigDecimal("150.00"), cuenta.getSaldo());
+}
+
     
     @Test 
     @DisplayName("Ciclo 8 R3: Saldo insuficiente")
