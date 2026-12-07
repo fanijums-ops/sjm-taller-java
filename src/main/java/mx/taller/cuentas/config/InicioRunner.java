@@ -5,6 +5,7 @@ import mx.taller.cuentas.service.NumeroCuentaService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+
 @Slf4j
 @Component
 public class InicioRunner implements CommandLineRunner {

@@ -6,3 +6,11 @@ public class CuentaBloqueadaException extends ReglaNegocioException {
         super(mensaje);
     }
 }
+
+
+
+
+
+
+
+
