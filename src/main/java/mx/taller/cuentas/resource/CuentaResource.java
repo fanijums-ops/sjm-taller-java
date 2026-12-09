@@ -6,6 +6,7 @@ import java.util.List;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -39,5 +40,13 @@ public class CuentaResource {
     public Response consultar(@PathParam("id") Long id) {
         return Response.ok(cuentaService.consultar(id)).build();
     }
+@POST
+    public Response abrir(CuentaRequestDto dto) {
+        Cuenta cuenta = cuentaService.abrir(dto.getTitular(), dto.getSaldoInicial());
+        return Response.created(URI.create("/cuentas/" + cuenta.getId()))
+                .entity(cuenta)
+                .build();
+    }
+
 }
     
