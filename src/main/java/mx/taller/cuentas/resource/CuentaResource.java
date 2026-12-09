@@ -34,5 +34,10 @@ public class CuentaResource {
     public List<Cuenta> listar() {
         return cuentaService.listar();
     }
+    @GET
+    @Path("/{id}")
+    public Response consultar(@PathParam("id") Long id) {
+        return Response.ok(cuentaService.consultar(id)).build();
+    }
 }
     
