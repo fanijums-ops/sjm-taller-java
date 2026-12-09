@@ -142,5 +142,25 @@ class CuentaTest {
 
         assertThrows(CuentaBloqueadaException.class, () -> cuenta.cargar(new BigDecimal("10.00")));
         assertSaldo("100.00");
+        }
+
+    // --- Módulo 6: actualizarTitular (práctica autónoma, antes del servicio) ---
+
+    @Test
+    @DisplayName("Ciclo 14: actualizarTitular cambia el titular")
+    void actualizarTitularCambiaElTitular() {
+        cuenta.actualizarTitular("Ana María López");
+
+        assertEquals("Ana María López", cuenta.getTitular());
+    }
+
+    @Test
+    @DisplayName("Ciclo 15 (R1): actualizarTitular rechaza un titular vacío o nulo y no lo cambia")
+    void actualizarTitularVacioEsInvalido() {
+        assertAll(
+                () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular("  ")),
+                () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null)));
+        assertEquals("Ana López", cuenta.getTitular());
     }
 }
+
