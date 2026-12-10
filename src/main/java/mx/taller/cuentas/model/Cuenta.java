@@ -2,6 +2,18 @@ package mx.taller.cuentas.model;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import lombok.Getter;
 import mx.taller.cuentas.enums.EstatusCuenta;
 import mx.taller.cuentas.exception.CuentaBloqueadaException;
@@ -11,12 +23,24 @@ import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.util.MontoUtil;
 
 @Getter
+@Entity
+@Table(name = "cuentas")
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Cuenta {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(unique = true)
     private String numero;
+
     private String titular;
+
+    @Column(precision = 15, scale = 2)
     private BigDecimal saldo;
+
+    @Enumerated(EnumType.STRING)
     private EstatusCuenta estatus;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
@@ -30,7 +54,10 @@ public class Cuenta {
         this.estatus = EstatusCuenta.ACTIVA;
     }
 
-    /** Lo asigna la capa de persistencia (módulo 6 en adelante); vale null hasta entonces. */
+    /**
+     * Lo asigna la capa de persistencia (módulo 6 en adelante); vale null hasta
+     * entonces.
+     */
     public void setId(Long id) {
         this.id = id;
     }
@@ -49,6 +76,7 @@ public class Cuenta {
         }
         saldo = saldo.subtract(monto);
     }
+
     public void actualizarTitular(String titular) {
         validarTitular(titular);
         this.titular = titular;
