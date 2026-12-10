@@ -18,3 +18,4 @@ public class RecursoNoEncontradoExceptionMapper implements ExceptionMapper<Recur
     }
 
 }
+
